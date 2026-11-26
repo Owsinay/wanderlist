@@ -1,7 +1,7 @@
 package com.wanderlist.di
 
 import com.wanderlist.data.fake.FakeSettingsRepository
-import com.wanderlist.data.fake.FakeTripRepository
+import com.wanderlist.data.repository.RoomTripRepository
 import com.wanderlist.domain.repository.SettingsRepository
 import com.wanderlist.domain.repository.TripRepository
 import dagger.Binds
@@ -14,7 +14,7 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 abstract class TripDataModule {
     @Binds
-    abstract fun bindTripRepository(impl: FakeTripRepository): TripRepository
+    abstract fun bindTripRepository(impl: RoomTripRepository): TripRepository
 
     @Binds
     abstract fun bindSettingsRepository(impl: FakeSettingsRepository): SettingsRepository
