@@ -1,10 +1,8 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pl">
     <string name="app_name">Wanderlist</string>
 
     <string name="screen_map">Mapa</string>
     <string name="screen_places">Miejsca</string>
-    <string name="screen_place_edit">Miejsce</string>
-    <string name="screen_place_detail">Szczegóły miejsca</string>
     <string name="screen_trips">Trasy</string>
     <string name="screen_planner">Planer trasy</string>
     <string name="screen_stats">Statystyki</string>
@@ -14,8 +12,115 @@
     <string name="action_add_place">Dodaj miejsce</string>
     <string name="action_edit">Edytuj</string>
 
+    <string name="action_close">Zamknij</string>
+    <string name="action_show_details">Pokaż szczegóły</string>
+
+    <string name="action_undo">Cofnij</string>
+    <string name="action_delete">Usuń</string>
+    <string name="action_clear">Wyczyść</string>
+
+    <string name="action_save">Zapisz</string>
+    <string name="action_discard">Odrzuć</string>
+    <string name="action_keep_editing">Edytuj dalej</string>
+
+    <string name="action_retry">Spróbuj ponownie</string>
+
+    <string name="detail_navigate">Nawiguj</string>
+    <string name="detail_mark_visited">Odwiedzone</string>
+    <string name="detail_add_visit">Dodaj odwiedziny</string>
+    <string name="detail_priority">Priorytet: %1$s</string>
+    <string name="detail_visits">Odwiedziny (%1$d)</string>
+    <string name="detail_no_visits">Jeszcze tu nie byłeś. Oznacz miejsce jako odwiedzone po wizycie.</string>
+    <string name="detail_map_description">Mapa z lokalizacją miejsca %1$s</string>
+    <string name="detail_no_maps_app">Nie znaleziono aplikacji do nawigacji.</string>
+    <string name="detail_delete_title">Usunąć miejsce?</string>
+    <string name="detail_delete_text">Miejsce zostanie usunięte razem z historią odwiedzin i zdjęciami. Tej operacji nie można cofnąć.</string>
+
+    <string name="visit_dialog_title">Odwiedziny</string>
+    <string name="visit_date">Data: %1$s</string>
+    <string name="visit_rating">Ocena</string>
+    <string name="visit_memo">Wspomnienie</string>
+    <string name="visit_add_photo">Dodaj zdjęcie</string>
+    <string name="visit_photo_selected">Wybrano zdjęcie – zmień</string>
+    <string name="visit_photo_description">Zdjęcie z odwiedzin</string>
+    <string name="visit_delete">Usuń odwiedziny</string>
+    <string name="visit_saved">Zapisano odwiedziny</string>
+    <plurals name="visit_stars">
+        <item quantity="one">%1$d gwiazdka</item>
+        <item quantity="few">%1$d gwiazdki</item>
+        <item quantity="many">%1$d gwiazdek</item>
+        <item quantity="other">%1$d gwiazdki</item>
+    </plurals>
+
+    <string name="weather_title">Pogoda teraz</string>
+    <string name="weather_loading">Wczytywanie pogody…</string>
+    <string name="weather_now">%1$d°C, %2$s</string>
+    <string name="weather_wind">Wiatr %1$d km/h</string>
+    <string name="weather_clear">bezchmurnie</string>
+    <string name="weather_partly_cloudy">częściowe zachmurzenie</string>
+    <string name="weather_overcast">pochmurno</string>
+    <string name="weather_fog">mgła</string>
+    <string name="weather_rain">deszcz</string>
+    <string name="weather_snow">śnieg</string>
+    <string name="weather_storm">burza</string>
+    <string name="weather_unknown">brak opisu</string>
+
+    <string name="error_rating">Wybierz ocenę od 1 do 5</string>
+    <string name="error_visit_date">Data odwiedzin nie może być z przyszłości</string>
+    <string name="error_memo_too_long">Wspomnienie może mieć najwyżej 1000 znaków</string>
+
+    <string name="priority_low">Niski</string>
+    <string name="priority_medium">Średni</string>
+    <string name="priority_high">Wysoki</string>
+
+    <string name="place_edit_title_new">Nowe miejsce</string>
+    <string name="place_edit_title_edit">Edytuj miejsce</string>
+    <string name="place_edit_map_description">Mapa wyboru lokalizacji. Dotknij, aby ustawić punkt.</string>
+    <string name="place_edit_location">Lokalizacja</string>
+    <string name="place_edit_location_hint">Dotknij mapy, wyszukaj adres lub użyj swojej lokalizacji</string>
+    <string name="place_edit_use_my_location">Moja lokalizacja</string>
+    <string name="place_edit_search">Wyszukaj adres</string>
+    <string name="place_edit_no_results">Nie znaleziono adresu. Spróbuj innej nazwy.</string>
+    <string name="place_edit_name">Nazwa *</string>
+    <string name="place_edit_address">Adres</string>
+    <string name="place_edit_category">Kategoria</string>
+    <string name="place_edit_category_none">Bez kategorii</string>
+    <string name="place_edit_priority">Priorytet</string>
+    <string name="place_edit_note">Notatka</string>
+    <string name="place_edit_discard_title">Odrzucić zmiany?</string>
+    <string name="place_edit_discard_text">Wprowadzone dane nie zostały zapisane.</string>
+
+    <string name="error_name_empty">Podaj nazwę miejsca</string>
+    <string name="error_name_too_long">Nazwa może mieć najwyżej 100 znaków</string>
+    <string name="error_location_missing">Wybierz lokalizację na mapie</string>
+    <string name="error_location_invalid">Nieprawidłowe współrzędne</string>
+    <string name="error_address_too_long">Adres może mieć najwyżej 200 znaków</string>
+    <string name="error_note_too_long">Notatka może mieć najwyżej 1000 znaków</string>
+
+    <string name="places_search_hint">Szukaj po nazwie lub adresie</string>
+    <string name="places_category_any">Każda kategoria</string>
+    <string name="places_sort">Sortuj</string>
+    <string name="places_sort_distance">Najbliższe</string>
+    <string name="places_sort_distance_unavailable">Wymaga dostępu do lokalizacji</string>
+    <string name="places_sort_newest">Najnowsze</string>
+    <string name="places_sort_name">Nazwa A–Z</string>
+    <string name="places_sort_priority">Priorytet</string>
+    <string name="places_empty">Nie masz jeszcze żadnych miejsc. Dodaj pierwsze miejsce, które chcesz odwiedzić.</string>
+    <string name="places_no_results">Brak miejsc pasujących do wyszukiwania i filtrów.</string>
+    <string name="places_select_hint">Wybierz miejsce z listy, aby zobaczyć szczegóły.</string>
+    <string name="places_deleted">Usunięto „%1$s”</string>
+
+    <string name="status_want_to_visit">Do odwiedzenia</string>
+    <string name="status_visited">Odwiedzone</string>
+    <string name="filter_all">Wszystkie</string>
+
+    <string name="map_content_description">Mapa miejsc, liczba pinezek: %1$d</string>
+    <string name="map_my_location">Pokaż moją lokalizację</string>
+    <string name="map_location_permission_denied">Aby pokazać Twoją lokalizację, zezwól aplikacji na dostęp do lokalizacji.</string>
+    <string name="map_missing_api_key">Brak klucza Google Maps. Uzupełnij MAPS_API_KEY w local.properties.</string>
+    <string name="map_empty_hint">Przytrzymaj palec na mapie, aby dodać pierwsze miejsce.</string>
+
     <string name="placeholder_in_progress">Ekran w przygotowaniu</string>
-    <string name="placeholder_open_sample_place">Otwórz przykładowe miejsce</string>
     <string name="placeholder_open_sample_trip">Otwórz przykładową trasę</string>
 
     <string name="error_network">Brak połączenia z internetem lub serwer nie odpowiada. Spróbuj ponownie.</string>
