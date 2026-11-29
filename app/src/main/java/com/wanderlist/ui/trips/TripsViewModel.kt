@@ -6,6 +6,7 @@ import com.wanderlist.data.common.toAppError
 import com.wanderlist.domain.model.AppError
 import com.wanderlist.domain.model.TransportMode
 import com.wanderlist.domain.model.Trip
+import com.wanderlist.domain.repository.SettingsRepository
 import com.wanderlist.domain.repository.TripRepository
 import com.wanderlist.domain.usecase.TripNameError
 import com.wanderlist.domain.usecase.ValidateTripInputUseCase
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -50,6 +52,7 @@ sealed interface TripsEvent {
 @HiltViewModel
 class TripsViewModel @Inject constructor(
     private val repository: TripRepository,
+    private val settingsRepository: SettingsRepository,
     private val validateTripInput: ValidateTripInputUseCase,
 ) : ViewModel() {
 
@@ -73,8 +76,13 @@ class TripsViewModel @Inject constructor(
         reload.update { it + 1 }
     }
 
+    /** Nowa wycieczka zaczyna z domyślnym środkiem transportu z ustawień. */
     fun onAddClick() {
-        form.value = TripForm()
+        viewModelScope.launch {
+            val mode = runCatching { settingsRepository.settings.first().defaultTransportMode }
+                .getOrDefault(TransportMode.DRIVING)
+            form.value = TripForm(transportMode = mode)
+        }
     }
 
     fun onEditClick(trip: Trip) {
