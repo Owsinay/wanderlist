@@ -120,8 +120,27 @@
     <string name="map_missing_api_key">Brak klucza Google Maps. Uzupełnij MAPS_API_KEY w local.properties.</string>
     <string name="map_empty_hint">Przytrzymaj palec na mapie, aby dodać pierwsze miejsce.</string>
 
+    <string name="planner_add_stop">Dodaj miejsce</string>
+    <string name="planner_pick_title">Wybierz miejsce</string>
+    <string name="planner_pick_empty">Wszystkie miejsca są już w tej trasie. Dodaj nowe miejsca na mapie lub liście.</string>
+    <string name="planner_close">Zamknij</string>
+    <string name="planner_stops_title">Przystanki (%1$d)</string>
+    <string name="planner_stops_empty">Dodaj co najmniej 2 miejsca, aby wyznaczyć trasę.</string>
+    <string name="planner_need_more_points">Potrzebne są co najmniej 2 miejsca, aby wyznaczyć trasę.</string>
+    <string name="planner_route_loading">Wyznaczanie trasy…</string>
+    <string name="planner_distance_label">Dystans</string>
+    <string name="planner_duration_label">Czas</string>
+    <string name="planner_offline">Brak internetu – pokazano ostatnio zapisaną trasę.</string>
+    <string name="planner_route_not_found">Nie udało się wyznaczyć trasy między tymi miejscami. Spróbuj innego środka transportu lub zmień przystanki.</string>
+    <string name="planner_retry">Spróbuj ponownie</string>
+    <string name="planner_remove_stop">Usuń „%1$s” z trasy</string>
+    <string name="planner_drag_handle">Przytrzymaj i przeciągnij, aby zmienić kolejność</string>
+    <string name="planner_move_up">Przesuń wyżej</string>
+    <string name="planner_move_down">Przesuń niżej</string>
+    <string name="planner_map_description">Mapa trasy, liczba przystanków: %1$d</string>
+    <string name="planner_mode">Środek transportu</string>
+
     <string name="placeholder_in_progress">Ekran w przygotowaniu</string>
-    <string name="placeholder_open_sample_trip">Otwórz przykładową trasę</string>
 
     <string name="error_network">Brak połączenia z internetem lub serwer nie odpowiada. Spróbuj ponownie.</string>
     <string name="error_database">Nie udało się zapisać lub odczytać danych.</string>
