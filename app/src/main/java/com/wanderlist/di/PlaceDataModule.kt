@@ -12,10 +12,8 @@ import com.wanderlist.domain.repository.PlaceRepository
 import com.wanderlist.domain.repository.VisitRepository
 import dagger.Binds
 import dagger.Module
-import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import java.time.Clock
 
 /** Powiązania repozytoriów miejsc i odwiedzin (właściciel: agent A). */
 @Module
@@ -35,10 +33,4 @@ abstract class PlaceDataModule {
 
     @Binds
     abstract fun bindPhotoStorage(impl: InternalPhotoStorage): PhotoStorage
-
-    companion object {
-        /** Zegar wstrzykiwany do przypadków użycia, żeby testy mogły ustawić „dzisiaj”. */
-        @Provides
-        fun provideClock(): Clock = Clock.systemDefaultZone()
-    }
 }

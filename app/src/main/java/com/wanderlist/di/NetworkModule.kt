@@ -23,7 +23,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
-import java.time.Clock
 import javax.inject.Qualifier
 import javax.inject.Singleton
 
@@ -49,10 +48,6 @@ abstract class NetworkModule {
     abstract fun bindWeatherRepository(impl: OpenMeteoWeatherRepository): WeatherRepository
 
     companion object {
-        @Provides
-        @Singleton
-        fun provideClock(): Clock = Clock.systemUTC()
-
         @Provides
         @Singleton
         @OrsClient
