@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trips_empty_title">Brak wycieczek</string>
+    <string name="trips_empty_hint">Dodaj pierwszą wycieczkę, a potem zaplanuj do niej trasę.</string>
+    <string name="trips_add">Dodaj wycieczkę</string>
+    <string name="trips_edit">Edytuj wycieczkę</string>
+    <string name="trips_delete">Usuń wycieczkę</string>
+    <string name="trips_retry">Spróbuj ponownie</string>
+    <string name="trips_no_date">Bez daty</string>
+
+    <string name="trip_form_title_add">Nowa wycieczka</string>
+    <string name="trip_form_title_edit">Edycja wycieczki</string>
+    <string name="trip_form_name">Nazwa</string>
+    <string name="trip_form_date_pick">Wybierz datę</string>
+    <string name="trip_form_date_clear">Usuń datę</string>
+    <string name="trip_form_mode">Środek transportu</string>
+    <string name="trip_form_save">Zapisz</string>
+    <string name="trip_form_cancel">Anuluj</string>
+    <string name="trip_form_ok">OK</string>
+    <string name="trip_name_error_empty">Podaj nazwę wycieczki.</string>
+    <string name="trip_name_error_too_long">Nazwa jest zbyt długa. Limit: %1$d.</string>
+
+    <string name="trip_mode_driving">Samochód</string>
+    <string name="trip_mode_walking">Pieszo</string>
+    <string name="trip_mode_cycling">Rower</string>
+
+    <string name="trip_delete_title">Usunąć wycieczkę?</string>
+    <string name="trip_delete_message">Wycieczka „%1$s” zostanie usunięta razem z zaplanowaną kolejnością miejsc. Same miejsca zostaną na liście.</string>
+    <string name="trip_delete_confirm">Usuń</string>
+</resources>
