@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_appearance">Wygląd</string>
+    <string name="settings_theme">Motyw</string>
+    <string name="settings_theme_system">Zgodny z systemem</string>
+    <string name="settings_theme_light">Jasny</string>
+    <string name="settings_theme_dark">Ciemny</string>
+
+    <string name="settings_section_units">Jednostki i trasy</string>
+    <string name="settings_distance_unit">Jednostka odległości</string>
+    <string name="settings_unit_km">Kilometry (km)</string>
+    <string name="settings_unit_mi">Mile (mi)</string>
+    <string name="settings_default_transport">Domyślny środek transportu</string>
+
+    <string name="settings_section_security">Bezpieczeństwo</string>
+    <string name="settings_biometric_lock">Blokada aplikacji</string>
+    <string name="settings_biometric_lock_hint">Przy starcie wymagaj odcisku palca, twarzy lub blokady ekranu.</string>
+    <string name="settings_biometric_no_hardware">To urządzenie nie obsługuje biometrii ani blokady ekranu.</string>
+    <string name="settings_biometric_not_enrolled">Najpierw ustaw blokadę ekranu lub dodaj odcisk palca w ustawieniach systemu.</string>
+    <string name="settings_biometric_unavailable">Uwierzytelnianie jest chwilowo niedostępne. Spróbuj ponownie później.</string>
+    <string name="settings_retry">Spróbuj ponownie</string>
+
+    <string name="lock_prompt_title">Odblokuj Wanderlist</string>
+    <string name="lock_prompt_subtitle">Potwierdź, że to Ty</string>
+    <string name="lock_message">Aplikacja jest zablokowana.</string>
+    <string name="lock_failed">Nie udało się potwierdzić tożsamości. Spróbuj ponownie.</string>
+    <string name="lock_unlock">Odblokuj</string>
+    <string name="lock_cannot_authenticate">Na tym urządzeniu nie ma już blokady ekranu ani biometrii, więc nie można potwierdzić tożsamości. Możesz wyłączyć blokadę aplikacji.</string>
+    <string name="lock_disable">Wyłącz blokadę</string>
+</resources>
