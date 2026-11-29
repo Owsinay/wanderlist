@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.wanderlist.domain.model.ThemeMode
+import com.wanderlist.ui.lock.AppLockGate
 import com.wanderlist.ui.navigation.WanderlistApp
 import com.wanderlist.ui.theme.WanderlistTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -29,7 +30,7 @@ class MainActivity : FragmentActivity() {
                 ThemeMode.DARK -> true
             }
             WanderlistTheme(darkTheme = darkTheme) {
-                WanderlistApp()
+                AppLockGate { WanderlistApp() }
             }
         }
     }
