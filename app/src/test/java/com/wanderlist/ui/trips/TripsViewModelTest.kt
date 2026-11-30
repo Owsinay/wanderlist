@@ -1,5 +1,6 @@
 package com.wanderlist.ui.trips
 
+import com.wanderlist.data.fake.TestSettingsRepository
 import com.wanderlist.domain.model.AppError
 import com.wanderlist.domain.model.TransportMode
 import com.wanderlist.domain.model.Trip
@@ -74,7 +75,9 @@ class TripsViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun viewModel() = TripsViewModel(repository, ValidateTripInputUseCase())
+    private val settings = TestSettingsRepository()
+
+    private fun viewModel() = TripsViewModel(repository, settings, ValidateTripInputUseCase())
 
     private fun TripsViewModel.trips(): List<Trip> = (uiState.value.trips as UiState.Success).data
 
@@ -84,6 +87,17 @@ class TripsViewModelTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
 
         assertTrue(vm.trips().isEmpty())
+    }
+
+    @Test
+    fun `new trip form starts with default transport mode from settings`() = runTest {
+        settings.setDefaultTransportMode(TransportMode.WALKING)
+        val vm = viewModel()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+
+        vm.onAddClick()
+
+        assertEquals(TransportMode.WALKING, vm.uiState.value.form?.transportMode)
     }
 
     @Test
