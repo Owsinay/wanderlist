@@ -7,11 +7,11 @@ Kolejność współrzędnych: **ORS używa `lon,lat`**, Open-Meteo i Google Maps
 ## 1. OpenRouteService (ORS)
 
 Dokumentacja: https://openrouteservice.org/dev/#/api-docs
-Baza: `https://api.openrouteservice.org`
+Baza: `https://api.heigit.org` (stary host `api.openrouteservice.org` jest wycofany i zwraca HTTP 410)
 Klucz: `ORS_API_KEY` z `local.properties`, przekazywany nagłówkiem `Authorization: <klucz>` (alternatywnie parametr `api_key`). Dodaje go interceptor OkHttp.
 
 ### 1.1 Directions
-`POST /v2/directions/{profile}/geojson`
+`POST /openrouteservice/v2/directions/{profile}/geojson`
 
 | Tryb w aplikacji | `profile` |
 | --- | --- |
@@ -32,7 +32,7 @@ Błędy: `400` (zły format/punkt poza siecią dróg, kod ORS `2010`), `401/403`
 Mapowanie na `AppError`: brak sieci / timeout / 5xx / 429 → `Network`; 400 z kodem 2010 → `Validation("coordinates")`; 401/403 → `Unknown` (zły klucz).
 
 ### 1.2 Geokodowanie (Pelias)
-`GET /geocode/search?text={zapytanie}&size=5&lang=pl`
+`GET /pelias/v1/search?text={zapytanie}&size=5&lang=pl`
 Opcjonalnie `boundary.country=PL`, `focus.point.lon/lat`.
 Odpowiedź GeoJSON: `features[].geometry.coordinates` (`[lon, lat]`), `features[].properties.label`, `name`, `locality`, `country`.
 

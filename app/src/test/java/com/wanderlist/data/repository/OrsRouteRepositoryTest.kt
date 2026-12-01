@@ -63,7 +63,7 @@ class OrsRouteRepositoryTest {
         assertFalse(route.isFromCache)
 
         val request = server.takeRequest()
-        assertEquals("/v2/directions/driving-car/geojson", request.path)
+        assertEquals("/openrouteservice/v2/directions/driving-car/geojson", request.path)
         assertEquals("test-key", request.getHeader("Authorization"))
         assertTrue(request.body.readUtf8().contains("[[16.9252,52.4064],[17.0385,51.1079]]"))
     }
@@ -76,8 +76,8 @@ class OrsRouteRepositoryTest {
         repository.getRoute(listOf(poznan, wroclaw), TransportMode.WALKING)
         repository.getRoute(listOf(poznan, wroclaw), TransportMode.CYCLING)
 
-        assertEquals("/v2/directions/foot-walking/geojson", server.takeRequest().path)
-        assertEquals("/v2/directions/cycling-regular/geojson", server.takeRequest().path)
+        assertEquals("/openrouteservice/v2/directions/foot-walking/geojson", server.takeRequest().path)
+        assertEquals("/openrouteservice/v2/directions/cycling-regular/geojson", server.takeRequest().path)
     }
 
     @Test
