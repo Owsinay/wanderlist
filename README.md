@@ -88,4 +88,4 @@ com.wanderlist
 
 ## Autorzy
 
-Szymon Owsiany, Karolina Miliszewska.
+Szymon Owsiany, Karolina Październik-Miliszewska.
