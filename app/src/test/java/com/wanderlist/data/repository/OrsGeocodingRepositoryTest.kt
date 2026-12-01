@@ -37,7 +37,7 @@ class OrsGeocodingRepositoryTest {
         assertEquals("Stary Rynek, Poznań, Polska", results[0].label)
         assertEquals(GeoPoint(latitude = 52.4082, longitude = 16.9335), results[0].location)
         val request = server.takeRequest()
-        assertTrue(request.path!!.startsWith("/geocode/search?"))
+        assertTrue(request.path!!.startsWith("/pelias/v1/search?"))
         assertTrue(request.requestUrl!!.queryParameter("text") == "Poznań")
     }
 

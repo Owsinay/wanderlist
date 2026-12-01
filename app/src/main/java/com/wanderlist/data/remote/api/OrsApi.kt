@@ -11,20 +11,20 @@ import retrofit2.http.Query
 
 /** OpenRouteService. Klucz dodaje [com.wanderlist.data.remote.ApiKeyInterceptor]. */
 interface OrsApi {
-    @POST("v2/directions/{profile}/geojson")
+    @POST("openrouteservice/v2/directions/{profile}/geojson")
     suspend fun directions(
         @Path("profile") profile: String,
         @Body body: DirectionsRequestDto,
     ): DirectionsResponseDto
 
-    @GET("geocode/search")
+    @GET("pelias/v1/search")
     suspend fun search(
         @Query("text") text: String,
         @Query("size") size: Int = 5,
         @Query("lang") lang: String = "pl",
     ): GeocodeResponseDto
 
-    @GET("geocode/reverse")
+    @GET("pelias/v1/reverse")
     suspend fun reverse(
         @Query("point.lon") longitude: Double,
         @Query("point.lat") latitude: Double,
@@ -33,6 +33,6 @@ interface OrsApi {
     ): GeocodeResponseDto
 
     companion object {
-        const val BASE_URL = "https://api.openrouteservice.org/"
+        const val BASE_URL = "https://api.heigit.org/"
     }
 }
