@@ -68,8 +68,7 @@ import com.wanderlist.ui.components.messageRes
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import com.wanderlist.ui.components.formatMedium
 
 @Composable
 fun TripsScreen(
@@ -319,7 +318,7 @@ private fun TransportMode.icon(): ImageVector = when (this) {
 }
 
 private fun formatDate(date: LocalDate): String =
-    date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+    date.formatMedium()
 
 /** DatePicker Material 3 liczy daty jako północ UTC. */
 private fun LocalDate.toPickerMillis(): Long = atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()

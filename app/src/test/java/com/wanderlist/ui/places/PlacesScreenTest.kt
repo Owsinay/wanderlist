@@ -64,7 +64,7 @@ class PlacesScreenTest {
         setContent(loaded)
 
         composeRule.onNodeWithText("Wawel").assertIsDisplayed()
-        composeRule.onNodeWithText("1.2 km", substring = true, useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithText("1,2 km", substring = true, useUnmergedTree = true).assertExists()
         composeRule.onNodeWithText("Tatry").assertIsDisplayed()
     }
 

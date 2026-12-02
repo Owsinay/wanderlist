@@ -46,9 +46,8 @@ import com.wanderlist.ui.components.UiState
 import com.wanderlist.ui.components.categoryIcon
 import com.wanderlist.ui.components.messageRes
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
+import com.wanderlist.ui.components.AppLocale
+import com.wanderlist.ui.components.formatMedium
 
 @Composable
 fun StatsScreen(
@@ -225,7 +224,7 @@ private fun RecentVisitRow(item: RecentVisit) {
 }
 
 private fun formatDate(date: LocalDate): String =
-    date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+    date.formatMedium()
 
 /** Jedno miejsce po przecinku, np. „4,3” (zgodnie z językiem urządzenia). */
-private fun formatRating(value: Double): String = String.format(Locale.getDefault(), "%.1f", value)
+private fun formatRating(value: Double): String = String.format(AppLocale, "%.1f", value)
