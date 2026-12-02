@@ -83,6 +83,7 @@ com.wanderlist
 | [docs/architecture.md](docs/architecture.md) | warstwy, przepływ danych, obsługa błędów |
 | [docs/database.md](docs/database.md) | diagram ERD, zasady usuwania, cache, ustawienia |
 | [docs/api.md](docs/api.md) | użyte endpointy ORS i Open-Meteo, limity, przykłady |
+| [docs/technologies.md](docs/technologies.md) | biblioteki i technologie z wersjami oraz zastosowaniem |
 | [docs/tests.md](docs/tests.md) | lista testów i wynik uruchomienia |
 | [docs/release.md](docs/release.md) | budowanie i podpisywanie APK, GitHub Release |
 
