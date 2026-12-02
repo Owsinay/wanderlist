@@ -8,14 +8,14 @@ Testy uruchamiają się lokalnie i na CI bez emulatora: testy UI Compose działa
 
 ## Wynik ostatniego uruchomienia
 
-Data: 2026-12-01, `./gradlew assembleDebug testDebugUnitTest lint`: **213 testów, 0 niepowodzeń**, lint bez błędów.
+Data: 2026-12-02, `./gradlew assembleDebug testDebugUnitTest lint`: **215 testów, 0 niepowodzeń**, lint bez błędów.
 
 | Warstwa | Klasy testowe | Testy |
 | --- | --- | --- |
 | Warstwa danych (repozytoria, API, Room, DataStore) | 9 | 60 |
 | Domena (use case'y) | 7 | 35 |
-| Warstwa UI (ViewModele i ekrany Compose) | 20 | 118 |
-| **Razem** | **36** | **213** |
+| Warstwa UI (ViewModele i ekrany Compose) | 21 | 120 |
+| **Razem** | **37** | **215** |
 
 ## Rodzaje testów
 
@@ -57,6 +57,7 @@ Data: 2026-12-01, `./gradlew assembleDebug testDebugUnitTest lint`: **213 testó
 | Klasa | Testy |
 | --- | --- |
 | `ui.components.DistanceFormatTest` | 2 |
+| `ui.components.AppLocaleTest` | 2 |
 | `ui.lock.LockViewModelTest` | 6 |
 | `ui.map.MapViewModelTest` | 6 |
 | `ui.placedetail.PlaceDetailScreenTest` | 3 |

@@ -85,8 +85,7 @@ import com.wanderlist.ui.components.weatherDescription
 import com.wanderlist.ui.placeedit.labelRes
 import com.wanderlist.ui.theme.PinVisited
 import com.wanderlist.ui.theme.PinWantToVisit
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import com.wanderlist.ui.components.formatLong
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -356,7 +355,7 @@ private fun VisitRow(visit: Visit, onDelete: () -> Unit) {
                 )
             }
             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                Text(visit.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)), style = MaterialTheme.typography.titleSmall)
+                Text(visit.date.formatLong(), style = MaterialTheme.typography.titleSmall)
                 Box(Modifier.semantics(mergeDescendants = true) {
                     contentDescription = "${visit.rating}/5"
                 }) {

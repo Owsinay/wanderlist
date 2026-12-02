@@ -13,6 +13,16 @@ Projekt zaliczeniowy (MERITO, programowanie Android).
 - **Statystyki**: liczba odwiedzonych miejsc, procent realizacji listy, kategorie, ostatnie odwiedziny.
 - **Ustawienia**: motyw (systemowy / jasny / ciemny), jednostki km / mi, domyślny tryb trasy, blokada biometryczna aplikacji.
 
+## Zrzuty ekranu
+
+| Mapa | Lista miejsc | Szczegóły miejsca | Edycja miejsca | Walidacja |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/01-mapa.png" width="180" alt="Mapa z pinezkami i klastrem"> | <img src="docs/screenshots/02-lista-miejsc.png" width="180" alt="Lista miejsc posortowana po odległości"> | <img src="docs/screenshots/03-szczegoly-miejsca.png" width="180" alt="Szczegóły miejsca z pogodą i odwiedzinami"> | <img src="docs/screenshots/04-edycja-miejsca.png" width="180" alt="Formularz edycji miejsca"> | <img src="docs/screenshots/05-walidacja.png" width="180" alt="Błąd walidacji pustej nazwy"> |
+
+| Wycieczki | Planer trasy | Statystyki | Ustawienia | Ciemny motyw |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/06-trasy.png" width="180" alt="Lista wycieczek"> | <img src="docs/screenshots/07-planer-trasy.png" width="180" alt="Planer z trasą, dystansem i czasem"> | <img src="docs/screenshots/08-statystyki.png" width="180" alt="Statystyki odwiedzin"> | <img src="docs/screenshots/09-ustawienia.png" width="180" alt="Ustawienia aplikacji"> | <img src="docs/screenshots/10-ciemny-motyw.png" width="180" alt="Lista miejsc w ciemnym motywie"> |
+
 ## Stos technologiczny
 
 Kotlin, Jetpack Compose, Material 3, Hilt, Coroutines + Flow, Room, DataStore, Retrofit + OkHttp + Kotlinx Serialization, Maps Compose, BiometricPrompt. Zewnętrzne API: [OpenRouteService](https://openrouteservice.org/) (trasy, geokodowanie) i [Open-Meteo](https://open-meteo.com/) (pogoda, bez klucza). minSdk 26, compile/target SDK 36.

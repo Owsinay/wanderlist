@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -201,12 +202,19 @@ internal fun PlacesContent(
                     onAction = onAddPlace,
                 )
                 uiState.items.isEmpty() -> EmptyState(text = stringResource(R.string.places_no_results))
-                else -> LazyColumn(contentPadding = PaddingValues(bottom = 88.dp)) {
-                    items(uiState.items, key = { it.place.id }) { item ->
-                        SwipeToDeleteItem(onDelete = { onDelete(item.place) }) {
-                            PlaceRow(item = item, unit = uiState.distanceUnit, onClick = { onPlaceClick(item.place.id) })
+                else -> {
+                    // Po zmianie kolejności (np. gdy dojdzie lokalizacja i lista sortuje się po odległości) LazyColumn
+                    // trzyma widoczny element, przez co lista "zjeżdża" w dół. Gdy zmienia się pierwszy element, wracamy na górę.
+                    val listState = rememberLazyListState()
+                    val firstId = uiState.items.first().place.id
+                    LaunchedEffect(firstId) { listState.scrollToItem(0) }
+                    LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 88.dp)) {
+                        items(uiState.items, key = { it.place.id }) { item ->
+                            SwipeToDeleteItem(onDelete = { onDelete(item.place) }) {
+                                PlaceRow(item = item, unit = uiState.distanceUnit, onClick = { onPlaceClick(item.place.id) })
+                            }
+                            HorizontalDivider()
                         }
-                        HorizontalDivider()
                     }
                 }
             }

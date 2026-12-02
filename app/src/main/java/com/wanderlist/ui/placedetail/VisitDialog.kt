@@ -51,8 +51,7 @@ import com.wanderlist.domain.usecase.MarkPlaceVisitedUseCase
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import com.wanderlist.ui.components.formatMedium
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -108,7 +107,7 @@ fun VisitDialog(
                 OutlinedButton(onClick = { showDatePicker = true }, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Outlined.CalendarMonth, contentDescription = null)
                     Text(
-                        stringResource(R.string.visit_date, date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))),
+                        stringResource(R.string.visit_date, date.formatMedium()),
                         Modifier.weight(1f).padding(start = 8.dp),
                     )
                 }

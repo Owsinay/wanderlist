@@ -30,6 +30,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -287,6 +288,9 @@ private fun FilterRow(selected: StatusFilter, onFilterChange: (StatusFilter) -> 
                 leadingIcon = filter.color?.let { color ->
                     { Box(Modifier.size(10.dp).background(color, CircleShape)) }
                 },
+                // Chipy leżą na mapie, więc potrzebują własnego tła (domyślnie są przezroczyste i w ciemnym motywie znikają).
+                colors = FilterChipDefaults.filterChipColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = FilterChipDefaults.filterChipElevation(elevation = 2.dp),
             )
         }
     }

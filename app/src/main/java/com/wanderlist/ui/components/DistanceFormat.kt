@@ -7,7 +7,7 @@ private const val METERS_PER_MILE = 1609.344
 private const val FEET_PER_METER = 3.28084
 
 /** Odległość w jednostkach z ustawień, np. „850 m”, „12,3 km”, „0,4 mi”. */
-fun formatDistance(meters: Double, unit: DistanceUnit, locale: Locale = Locale.getDefault()): String = when (unit) {
+fun formatDistance(meters: Double, unit: DistanceUnit, locale: Locale = AppLocale): String = when (unit) {
     DistanceUnit.KILOMETERS -> when {
         meters < 1_000 -> "${meters.toInt()} m"
         meters < 100_000 -> String.format(locale, "%.1f km", meters / 1_000)
