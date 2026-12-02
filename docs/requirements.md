@@ -5,10 +5,8 @@ Wanderlist to aplikacja na Androida do zbierania miejsc, które użytkownik chce
 
 Grupa docelowa: osoby podróżujące turystycznie, planujące weekendowe wyjazdy i wycieczki po okolicy.
 
-Źródło: `Wanderlist – propozycja tematu projektu.md`.
-
 ## 2. Zakres
-**W zakresie:** zarządzanie miejscami i kategoriami, odwiedziny (data, ocena, notatka, zdjęcie), mapa z pinezkami, planer tras (auto / pieszo / rower), wycieczki, statystyki, ustawienia, blokada biometryczna, pogoda dla miejsca.
+**W zakresie:** zarządzanie miejscami (z predefiniowanymi kategoriami), odwiedziny (data, ocena, notatka, zdjęcie), mapa z pinezkami, planer tras (auto / pieszo / rower), wycieczki, statystyki, ustawienia, blokada biometryczna, pogoda dla miejsca.
 
 **Poza zakresem:** konta użytkowników i synchronizacja w chmurze, współdzielenie list, nawigacja turn-by-turn we własnym zakresie (używamy intencji Google Maps), wersja na iOS.
 
@@ -18,7 +16,7 @@ Grupa docelowa: osoby podróżujące turystycznie, planujące weekendowe wyjazdy
 | --- | --- |
 | F1 | Dodawanie, edycja i usuwanie miejsca (nazwa, współrzędne, adres, kategoria, priorytet, notatka) z walidacją pól. |
 | F2 | Wybór położenia miejsca na mapie oraz przez wyszukiwarkę adresów (geokodowanie). |
-| F3 | Oznaczanie miejsca jako odwiedzone: data (nie z przyszłości), ocena 1–5, wspomnienie, zdjęcie z aparatu lub galerii (Photo Picker). |
+| F3 | Oznaczanie miejsca jako odwiedzone: data (nie z przyszłości), ocena 1–5, wspomnienie, zdjęcie wybrane z galerii (Photo Picker, bez dodatkowych uprawnień). |
 | F4 | Lista miejsc z wyszukiwaniem, filtrami (status, kategoria) i sortowaniem po odległości. |
 | F5 | Usuwanie z listy gestem przesunięcia z możliwością cofnięcia. |
 | F6 | Mapa z pinezkami w dwóch kolorach (do odwiedzenia / odwiedzone), klasteryzacją i lokalizacją użytkownika. |
@@ -31,9 +29,9 @@ Grupa docelowa: osoby podróżujące turystycznie, planujące weekendowe wyjazdy
 | F13 | Statystyki: liczba odwiedzonych, % realizacji, odwiedzone kategorie, ostatnie odwiedziny. |
 | F14 | Ustawienia: motyw, jednostki (km/mi), domyślny tryb trasy, blokada biometryczna. |
 | F15 | Ekran blokady z `BiometricPrompt` przy starcie, gdy blokada jest włączona. |
-| F16 | Pełny CRUD dla miejsc, odwiedzin, tras (wycieczek) i kategorii. |
+| F16 | Pełny CRUD dla miejsc i tras (wycieczek). Odwiedziny można dodawać i usuwać; kategorie są predefiniowane (seed) i wybierane przy miejscu, a repozytorium obsługuje ich pełny CRUD. |
 | F17 | Walidacja: wymagana nazwa miejsca, poprawne współrzędne, ocena 1–5, data odwiedzin nie z przyszłości, trasa z co najmniej 2 punktami. |
-| F18 | Uprawnienia (lokalizacja, aparat) pobierane w momencie użycia; po odmowie wyjaśnienie i przejście do ustawień systemowych. |
+| F18 | Uprawnienie do lokalizacji pobierane w momencie użycia; po odmowie wyjaśnienie i przejście do ustawień systemowych. |
 
 ## 4. Wymagania niefunkcjonalne
 
@@ -41,7 +39,7 @@ Grupa docelowa: osoby podróżujące turystycznie, planujące weekendowe wyjazdy
 | --- | --- |
 | N1 | Android minSdk 26, Kotlin, Jetpack Compose, Material 3. |
 | N2 | Architektura Clean Architecture + MVVM, Hilt, Coroutines + Flow. |
-| N3 | Dane lokalne w Room, ustawienia w DataStore (wrażliwe w szyfrowanym magazynie); offline dostępna lista miejsc, odwiedziny i zapisane trasy. |
+| N3 | Dane lokalne w Room, ustawienia w DataStore (przechowywane są tylko preferencje niewrażliwe, więc bez szyfrowania); offline dostępna lista miejsc, odwiedziny i zapisane trasy. |
 | N4 | Brak operacji I/O w wątku głównym; stan ekranu przeżywa obrót (ViewModel, SavedStateHandle). |
 | N5 | Błędy mapowane na `AppError` i pokazywane po polsku w Snackbarze. |
 | N6 | Każdy ekran obsługuje stany Loading / Content / Empty / Error. |
