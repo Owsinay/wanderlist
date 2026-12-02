@@ -287,13 +287,16 @@ internal fun PlaceEditContent(
 @Composable
 private fun LocationPicker(location: GeoPoint?, onLocationPicked: (GeoPoint) -> Unit, modifier: Modifier = Modifier) {
     val cameraPositionState = rememberCameraPositionState {
-        position = CameraPosition.fromLatLngZoom(location?.toLatLng() ?: LatLng(52.0, 19.4), if (location != null) 13f else 5f)
+        position = CameraPosition.fromLatLngZoom(location?.toLatLng() ?: LatLng(52.0, 19.4), if (location != null) PICKED_LOCATION_ZOOM else 5f)
     }
     val markerState = rememberMarkerState()
     LaunchedEffect(location) {
         if (location != null) {
             markerState.position = location.toLatLng()
-            cameraPositionState.animate(CameraUpdateFactory.newLatLng(location.toLatLng()))
+            // Przy edycji miejsce wczytuje się już po starcie mapy (z widokiem na cały kraj), więc przybliżamy.
+            // Gdy użytkownik sam przybliżył mapę, zostawiamy jego zoom.
+            val zoom = maxOf(cameraPositionState.position.zoom, PICKED_LOCATION_ZOOM)
+            cameraPositionState.animate(CameraUpdateFactory.newLatLngZoom(location.toLatLng(), zoom))
         }
     }
     val description = stringResource(R.string.place_edit_map_description)
@@ -458,3 +461,5 @@ object PlaceEditTags {
     const val NAME = "place_edit_name"
     const val SAVE = "place_edit_save"
 }
+
+private const val PICKED_LOCATION_ZOOM = 13f
